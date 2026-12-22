@@ -1,7 +1,7 @@
 /* PagesGathr service worker: cache the static shell so the phone inbox works offline,
    and run deterministic reminder checks on periodic sync (no server, no push service). */
 importScripts('idb-store.js');
-const CACHE = 'pagesgathr-v3';
+const CACHE = 'pagesgathr-v4';
 const ASSETS = [
   './',
   './index.html',
