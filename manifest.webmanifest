@@ -1,0 +1,25 @@
+{
+  "name": "PagesGathr — Phone Tab Inbox",
+  "short_name": "PagesGathr",
+  "description": "Capture links from any phone browser, bucket them on-device, and export a packet to triage on your laptop. Local-first, no account.",
+  "id": "./",
+  "start_url": "./index.html#inbox",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030710",
+  "theme_color": "#030710",
+  "categories": ["productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "./share.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

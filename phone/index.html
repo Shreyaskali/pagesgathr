@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PagesGathr</title>
+<meta name="description" content="Your phone tabs, gathered and sorted — on-device, no account, no AI, no subscription.">
+<meta name="theme-color" content="#030710">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <!-- TODAY -->
+      <section class="page on" data-page="today">
+        <header class="appbar">
+          <span class="wordmark"><span class="brandmark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span>PagesGathr</span>
+          <span class="levelpill" id="levelPill">0 GATHERED</span>
+        </header>
+
+        <div class="stack" id="todayStack">
+          <div class="card dark hero">
+            <p class="greet" id="greeting">Good morning.</p>
+            <div class="heroCountRow"><span class="heroCount" id="heroCount">0</span><span class="heroCountLabel">tabs gathered here</span></div>
+            <div class="cardmeta"><span>Your quiet queue</span><span id="todayDate">—</span></div>
+            <p class="heroempty" id="heroEmpty">Share a page and it lands here, sorted with a reason.</p>
+          </div>
+          <div class="card dark progress">
+            <h2>Your progress</h2>
+            <p class="muted" id="progressSub">Keep gathering — nothing gets lost.</p>
+            <div class="progressrow"><span class="pct" id="progressPct">0%</span><div class="segbar" id="progressSeg"></div></div>
+          </div>
+        </div>
+
+        <div class="sectiontitle">Due next</div>
+        <div class="card dark challenge" id="challengeCard">
+          <span class="timepill" id="duePill">NO DEADLINES</span>
+          <button class="btn solid" id="challengeStart" type="button">OPEN ↗</button>
+          <h3 id="challengeTitle">Nothing due soon</h3>
+          <p class="muted" id="challengeSub">Titles with dates become quiet reminders.</p>
+        </div>
+
+        <div class="statpair" id="statPair">
+          <div class="card dark stat"><span class="statlabel">Gathered</span><span class="statsub" id="statAsub">Today</span><span class="bignum" id="statA">0</span></div>
+          <div class="card dark stat"><span class="statlabel">Priority</span><span class="statsub" id="statBsub">P1 tabs</span><span class="bignum" id="statB">0</span></div>
+        </div>
+
+        <div class="card dark notice" id="noticeCard">
+          <span class="notebadge" id="notebadge"></span>
+          <div><h3 id="noticeTitle">Quiet by design</h3><p class="muted" id="noticeSub">PagesGathr only nudges when one of your pages needs you.</p></div>
+        </div>
+
+        <div class="sectiontitle">Your week</div>
+        <div class="card dark week">
+          <div class="weekhead"><h2>Gathering rhythm</h2><span class="muted" id="weekSub">Pages saved, day by day</span></div>
+          <div class="weekbars" id="weekBars"></div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="page" data-page="calendar">
+        <header class="appbar">
+          <span class="wordmark"><span class="brandmark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span>PagesGathr</span>
+          <span class="levelpill">CALENDAR</span>
+        </header>
+        <h1 class="viewtitle">Your priorities</h1>
+        <p class="lead">Dates found in your tab titles, gathered into one quiet timeline.</p>
+        <div id="calendarList" class="timeline"></div>
+        <p class="empty" id="calendarEmpty">Nothing dated yet. Add a page like “Apply by Friday” or “2026-12-31” and it appears here.</p>
+      </section>
+
+      <!-- QUEUE -->
+      <section class="page" data-page="queue">
+        <header class="appbar">
+          <span class="wordmark"><span class="brandmark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span>PagesGathr</span>
+          <span class="levelpill" id="queuePill">QUEUE</span>
+        </header>
+        <h1 class="viewtitle">The queue</h1>
+        <form class="addbar" id="addForm">
+          <input id="addUrl" type="url" inputmode="url" placeholder="Paste a link…" required>
+          <button class="btn solid small" type="submit">ADD</button>
+        </form>
+        <div id="queueList" class="rows"></div>
+        <p class="empty" id="queueEmpty">Your queue is empty. Share a link to PagesGathr or paste one above.</p>
+      </section>
+
+      <!-- DEVICES -->
+      <section class="page" data-page="devices">
+        <header class="appbar">
+          <span class="wordmark"><span class="brandmark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span>PagesGathr</span>
+          <span class="levelpill">DEVICES</span>
+        </header>
+        <h1 class="viewtitle">Your devices</h1>
+        <p class="lead">Everything stays on your own devices — no account ties them together.</p>
+        <div class="card dark devcard">
+          <span class="statusdot"></span>
+          <div class="devinfo"><h3 id="phoneNameLabel">This phone</h3><p class="muted">capture · reminders · calendar</p></div>
+        </div>
+        <label class="fieldlabel">Name this phone<input id="phoneName" type="text" placeholder="This phone" autocomplete="off"></label>
+        <div class="card dark devcard">
+          <span class="statusdot muted-dot"></span>
+          <div class="devinfo"><h3>Your laptop</h3><p class="muted">extension · triage · timeline</p></div>
+        </div>
+        <button class="btn solid wide" id="exportBtn" type="button">SEND PACKET TO LAPTOP</button>
+        <p class="fine">Export a packet here, then Import ↑ in the laptop extension. Nothing uploads.</p>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" data-page="settings">
+        <header class="appbar">
+          <span class="wordmark"><span class="brandmark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span>PagesGathr</span>
+          <span class="levelpill">SETTINGS</span>
+        </header>
+        <h1 class="viewtitle">Quiet settings</h1>
+        <button class="btn solid wide" id="notifBtn" type="button">ENABLE NOTIFICATIONS</button>
+        <p class="fine" id="iosHint">On iPhone, add PagesGathr to your Home Screen first — browser notifications need the installed app.</p>
+        <label class="fieldlabel">Morning brief<input id="briefTime" type="time" value="08:00"></label>
+        <label class="toggle"><input id="optDue" type="checkbox" checked><span>Due-soon alerts</span></label>
+        <label class="toggle"><input id="optBrief" type="checkbox" checked><span>Morning brief</span></label>
+        <label class="toggle"><input id="optStale" type="checkbox" checked><span>Lost &amp; found</span></label>
+        <button class="btn outline wide" id="checkBtn" type="button">CHECK REMINDERS NOW</button>
+        <button class="btn outline wide danger" id="clearBtn" type="button">CLEAR THIS PHONE</button>
+        <p class="fine">Deterministic rules only. No AI, no server, no subscription.</p>
+      </section>
+    </div>
+
+    <nav class="tabbar" aria-label="App navigation">
+      <button class="tab on" data-page="today" aria-label="Today"><span class="ti">◉</span>Today</button>
+      <button class="tab" data-page="calendar" aria-label="Calendar"><span class="ti">▦</span>Calendar</button>
+      <button class="tab" data-page="queue" aria-label="Queue"><span class="ti">≡</span>Queue</button>
+      <button class="tab" data-page="devices" aria-label="Devices"><span class="ti">⇄</span>Devices</button>
+      <button class="tab" data-page="settings" aria-label="Settings"><span class="ti">···</span>Settings</button>
+    </nav>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button id="toastUndo">UNDO</button></div>
+<script src="categorizer.js"></script>
+<script src="idb-store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

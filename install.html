@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install — PagesGathr</title>
+<meta name="description" content="Install PagesGathr: enable Chrome tab sync on phone and laptop, add the extension, pull your first tabs, and install the phone PWA inbox.">
+<meta name="theme-color" content="#030710">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="./index.html"><span class="logo"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span><span>PagesGathr</span></a>
+  <nav aria-label="Sections">
+    <a href="./index.html#demo">Live demo</a>
+    <a href="./index.html#inbox">Phone inbox</a>
+    <a href="./privacy.html">Privacy</a>
+  </nav>
+</header>
+<main class="wrap prose">
+  <p class="eyebrow">INSTALL GUIDE</p>
+  <h1>Set up in about a minute</h1>
+
+  <h2>1. Turn on tab sync (both devices)</h2>
+  <ol>
+    <li>In <b>Chrome on your phone and laptop</b>, sign in with the <b>same Google account</b> (signing into Gmail in a tab is not the same as Chrome profile sync).</li>
+    <li>Open <b>Settings → You and Google → Sync and Google services → Manage what you sync</b> and enable <b>History and tabs</b> (or “Sync everything”).</li>
+    <li>Open a normal <code>https://</code> page on the phone so Chrome has something to share, then give sync a few seconds.</li>
+  </ol>
+
+  <h2>2. Add the extension on the laptop</h2>
+  <p>Until the Web Store listing is live, load it unpacked (30 seconds):</p>
+  <ol>
+    <li>Open <code>chrome://extensions</code> and enable <b>Developer mode</b>.</li>
+    <li>Choose <b>Load unpacked</b> and select the project’s <code>extension/</code> folder. (Already installed? Click <b>Reload</b> after updating the extension files.)</li>
+    <li>Pin PagesGathr, open the dashboard, and click <b>Pull tabs</b>. Automatic pulls run every 5 minutes after that.</li>
+  </ol>
+  <div class="cta-row"><a class="btn primary" href="./index.html#demo">First, try the live demo</a></div>
+
+  <h2>3. Triage like it’s Sunday</h2>
+  <ul>
+    <li><b>Why?</b> on any card shows the rule and reason behind its bucket.</li>
+    <li><b>Move →</b> corrects that tab. <b>Always this host → …</b> remembers it as a rule.</li>
+    <li><b>Open ↗</b> on a bucket opens just that working set. <b>Rescue ⛑</b> surfaces inbox tabs unseen for 30+ days.</li>
+    <li><b>Timeline</b> re-opens or exports any past pull. Deleted by mistake? <b>Undo</b> appears in the toast.</li>
+    <li><b>Send this page to…</b> on any card sends that exact page to a chosen device (or all other devices): PagesGathr on the receiving device opens it once, via Chrome Sync storage. On the receiving laptop, set <b>This device</b> in the footer to the name senders pick. For preserving scroll position and half-filled forms on a single tab, Chrome’s own “Send to your device” remains the right tool — PagesGathr’s send is for moving chosen pages between your PagesGathr installs.</li>
+  </ul>
+
+  <h2>4. Phone inbox for any browser (PWA)</h2>
+  <p>For Safari, Samsung Internet, or any phone browser:</p>
+  <ol>
+    <li>Open this site on the phone and choose <b>Install app</b> (Chrome/Android) or <b>Add to Home Screen</b> (iOS).</li>
+    <li>Share any link to <b>PagesGathr</b> from the browser share sheet — Android supports this directly; on iOS use Add to Home Screen + copy/paste into the inbox form, as iOS limits PWA share targets.</li>
+    <li>At your laptop: phone inbox <b>Export packet</b> → dashboard <b>Import ↑</b>. Duplicates merge; nothing uploads anywhere.</li>
+  </ol>
+  <p class="fineprint">Automatic send from any phone browser (no packet step) is planned with opt-in encrypted sync. Chrome-app phone tabs need no packet — they arrive via Chrome Sync automatically.</p>
+
+  <h2>5. Bring your backlog</h2>
+  <ul>
+    <li><b>Bookmarks</b> button imports your Chrome bookmarks into the inbox (deduped, bucketed).</li>
+    <li><b>Import ↑</b> accepts a PagesGathr JSON export or a phone PWA packet.</li>
+    <li><b>Export ↓</b> writes JSON (items + snapshots + rules), an HTML bookmarks file, or Markdown by bucket.</li>
+  </ul>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li><b>No devices?</b> Confirm the same Google account + “History and tabs” on both, then pull again. The dashboard footer lists active devices.</li>
+    <li><b>Tabs reappear after delete?</b> Wait for the 7-day tombstone logic is automatic; use Undo immediately if it was a mistake. Explicit re-import always revives by design.</li>
+    <li><b>Before uninstalling:</b> Export ↓ JSON first — extension storage is removed with the extension.</li>
+    <li><b>Firefox?</b> Firefox has no public synced-tabs extension API yet, so automatic foreign-tab pull isn’t possible there today. The laptop dashboard import paths above still work.</li>
+  </ul>
+
+  <p><a href="./index.html">← Back to PagesGathr</a> · <a href="./privacy.html">Privacy policy</a></p>
+</main>
+<footer class="site-foot wrap">
+  <span class="brand"><span class="logo"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span><span>PagesGathr</span></span>
+  <span class="fineprint">Local-first by design</span>
+</footer>
+</body>
+</html>

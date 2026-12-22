@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PagesGathr — Phone tabs, triaged privately on your laptop</title>
+<meta name="description" content="PagesGathr pulls open Chrome tabs from your phone via Chrome Sync and sorts them into a focused laptop queue. Offline, explainable buckets, your own rules, timeline rescue. No account, no page fetching.">
+<meta property="og:title" content="PagesGathr — Phone tabs, triaged on your laptop">
+<meta property="og:description" content="Your phone hoards tabs. PagesGathr sorts them offline into a focused queue — with reasons, your rules, and a timeline that never loses a tab.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#030710">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="PagesGathr home"><span class="logo"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span><span>PagesGathr</span></a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a href="install.html">For Chrome ↗</a>
+    <a class="btn small dark" href="#demo">Live demo</a>
+    <a class="btn small primary" href="install.html">Install</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <h1><span class="dim">Every tab you saved</span><br><span class="dim">on your phone,</span><br><span class="bright"><svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="#7FC8FF" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.8 7 7.5 6.5Z" fill="#7FC8FF"/><path d="M12 11c0-3.6 2.6-5.8 6.8-5.8 0 4.2-2.4 6.6-6.8 5.8Z" fill="#BFE6FF"/></svg> gathered by <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z" fill="#7FC8FF"/></svg> morning.</span></h1>
+    <p class="lede">PagesGathr gathers every tab you left open on your phone, sorts it into a calm morning queue with reasons, and keeps a timeline — offline, no account, nothing fetched. Chrome sends one tab beautifully. We gather the pile.</p>
+    <div class="cta-row center">
+      <a class="btn hero-cta" href="#demo">Try the live demo</a>
+      <a class="btn hero-ghost" href="install.html">Install the extension</a>
+    </div>
+    <p class="fineprint">Free local-first core · No account · Works offline</p>
+
+  </section>
+
+  <div class="sheet">
+  <section class="wrap sheet-visual">
+    <div class="hero-visual" aria-label="Example: one real week of 108 phone tabs sorted into buckets">
+      <div class="mock">
+        <div class="mock-head">Phone — 108 tabs, inspiring chaos</div>
+        <ul class="pile">
+          <li>Staff SW Engineer- Java Full stack … <span>Career</span></li>
+          <li>Apply to Surge by Peak XV … <span>Startups</span></li>
+          <li>AWS Certified Machine Learning Engineer … <span>Learning</span></li>
+          <li>Rentomojo IPO Date, Price, GMP … <span>Finance</span></li>
+          <li>malabar hill forest trail — Google Search … <span>Travel</span></li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true">→<small>auto pull<br>every 5 min</small></div>
+      <div class="mock">
+        <div class="mock-head">Laptop — your morning brief</div>
+        <ul class="buckets">
+          <li><b>Career</b> <span>28</span></li>
+          <li><b>Startups</b> <span>22</span></li>
+          <li><b>Learning</b> <span>19</span></li>
+          <li><b>Finance</b> <span>9</span></li>
+          <li><b>Work</b> <span>7</span> <em>5 more buckets</em></li>
+        </ul>
+        <p class="mock-foot">One real 108-tab week, reviewed by hand. Star, move, mark done — your corrections become your rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section id="demo" class="wrap section">
+    <p class="eyebrow">THE ENGINE, IN YOUR BROWSER</p>
+    <h2>Try the bucket brain right now</h2>
+    <p class="section-lede">This is the exact classifier the extension ships — deterministic, offline, titles and URLs only. Paste a link, see the bucket and <em>why</em>. Nothing you type leaves this page.</p>
+    <div class="demo-card">
+      <form id="demoForm">
+        <label>Page URL
+          <input id="demoUrl" type="url" inputmode="url" placeholder="https://example.com/jobs/software-engineer" required>
+        </label>
+        <label>Page title
+          <input id="demoTitle" type="text" placeholder="Software Engineer, GenAI — Careers">
+        </label>
+        <button class="btn primary" type="submit">Bucket it</button>
+      </form>
+      <div class="samples" aria-label="Try an example">
+        <span>Try:</span>
+        <button type="button" class="chip sample" data-url="https://example.com/biographies/steve-jobs" data-title="Steve Jobs biography">Steve Jobs bio</button>
+        <button type="button" class="chip sample" data-url="https://aws.amazon.com/certification/ai-practitioner" data-title="AWS Certified AI Practitioner">AWS cert</button>
+        <button type="button" class="chip sample" data-url="https://www.google.co.in/search?q=venture+capital+firms" data-title="Google Search">Search: venture capital</button>
+        <button type="button" class="chip sample" data-url="https://github.com/example/List-of-Top-Unicorn-Startups-India" data-title="GitHub — List of Top Unicorn Startups India">Startup list on GitHub</button>
+        <button type="button" class="chip sample" data-url="https://amazon.in/dp/B012345678" data-title="Training Academy: A Practical Book">A book on Amazon</button>
+      </div>
+      <div id="demoResult" class="demo-result" hidden>
+        <span id="demoPill" class="pill">—</span>
+        <p id="demoReason"></p>
+      </div>
+      <p class="fineprint">Tracking parameters, redirects and look-alike domains (<code>github.com.evil.example</code>) are ignored as evidence — try to fool it.</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="wrap section">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2>Three steps, zero new habits</h2>
+    <div class="grid3">
+      <article class="card">
+        <div class="step">1</div>
+        <h3>Browse on your phone, as usual</h3>
+        <p>Open tabs in Chrome as you always do. Sign in with the same Google account and turn on <b>History and tabs</b> sync on phone and laptop.</p>
+      </article>
+      <article class="card">
+        <div class="step">2</div>
+        <h3>Gathered for you, automatically</h3>
+        <p>Every five minutes (or one click) the extension collects synced tabs from all your devices, dedupes tracking-parameter variants, and sorts each into its garden bed by purpose.</p>
+      </article>
+      <article class="card">
+        <div class="step">3</div>
+        <h3>Unfold your morning queue</h3>
+        <p>Star what matters, gently nudge what we mis-bucketed, open one bed in focus, put the rest away. Every pull is snapshotted — nothing vanishes when the phone tab closes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="wrap statsband" aria-label="PagesGathr by the numbers">
+    <div class="stat"><b>5 min</b><span>automatic pull<br>from every device</span></div>
+    <div class="stat"><b>90 pulls</b><span>kept in your<br>snapshot timeline</span></div>
+    <div class="stat"><b>16 beds</b><span>intent buckets,<br>each with a reason</span></div>
+    <div class="stat"><b>0</b><span>accounts, servers,<br>or page fetches</span></div>
+  </div>
+
+  <!-- FEATURES A/C/D -->
+  <section id="features" class="wrap section">
+    <p class="eyebrow">ONE PRODUCT, THREE PROMISES</p>
+    <h2>Never lose a tab. Never hand over your attention unenrolled.</h2>
+    <div class="grid3">
+      <article class="card feature">
+        <p class="tag">A · MORNING TRIAGE</p>
+        <h3>Phone gathers. Morning decides.</h3>
+        <p>A gentle morning brief leads the dashboard: what’s new, what’s P1, what’s starred, what’s gone stale. Open a single bed in focus instead of 40 tabs at once — then close the laptop, all caught up.</p>
+        <ul>
+          <li>Send a chosen page to a chosen device (PagesGathr-to-PagesGathr)</li>
+          <li>New-tab badge after every pull</li>
+          <li>Star / Done pipeline that survives reclassification</li>
+          <li>Rescue filter for tabs unseen 30+ days</li>
+        </ul>
+      </article>
+      <article class="card feature">
+        <p class="tag">C · LOCAL INTENT ENGINE</p>
+        <h3>Why this bucket? It tells you.</h3>
+        <p>Deterministic rules over title + URL — no model calls, no fetched pages, no per-tab cost. Purpose beats provider: a GenAI vacancy is Career, an AWS cert is Learning.</p>
+        <ul>
+          <li>Every card: “Why?” with rule + reason</li>
+          <li>Move a tab → teach an exact-host rule</li>
+          <li>Adversarial hygiene: redirects &amp; tracking params ignored</li>
+        </ul>
+      </article>
+      <article class="card feature">
+        <p class="tag">D · TIMELINE RESCUE</p>
+        <h3>Closed on the phone ≠ gone.</h3>
+        <p>Every pull is a snapshot in a 90-pull timeline you can re-open or export. Delete something by accident? Undo brings it back.</p>
+        <ul>
+          <li>Snapshot timeline with diffs &amp; exports</li>
+          <li>Undo delete · dedupe · tombstones that expire</li>
+          <li>Export JSON, HTML bookmarks, or Markdown</li>
+        </ul>
+      </article>
+    </div>
+    <p class="section-lede center">Also in v1: import JSON exports, import Chrome bookmarks, and a <a href="#inbox">phone PWA inbox</a> with share-sheet capture (export a packet, import it on the laptop — automatic cross-browser sync is on the roadmap).</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" class="wrap section">
+    <p class="eyebrow">HONEST COMPARISON</p>
+    <h2>Why not just use what Chrome ships?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>PagesGathr</th><th>Chrome built-in</th><th>OneTab-style</th><th>Cloud bookmarkers</th></tr></thead>
+        <tbody>
+          <tr><td>Captures phone tabs automatically</td><td class="yes">✓ via Chrome Sync</td><td>List only, manual hunting</td><td>— desktop only</td><td>— you must save each link</td></tr>
+          <tr><td>Survives the phone tab closing</td><td class="yes">✓ snapshot timeline</td><td>✗ disappears</td><td>✓ desktop lists</td><td>✓ saved copies</td></tr>
+          <tr><td>Send one tab with scroll + form state</td><td>— bulk instead</td><td class="yes">✓ Chrome native (new)</td><td>—</td><td>— manual</td></tr>
+          <tr><td>Sorts by intent, with reasons</td><td class="yes">✓ explainable rules</td><td>✗ manual groups</td><td>✗ flat list</td><td>Tags (often AI, paid)</td></tr>
+          <tr><td>Works offline, no account</td><td class="yes">✓ local-first</td><td>✓ (signed into Chrome)</td><td>✓</td><td>✗ account + cloud</td></tr>
+          <tr><td>Your corrections teach it</td><td class="yes">✓ personal rules</td><td>✗</td><td>✗</td><td>Partial</td></tr>
+          <tr><td>Full-text archive &amp; reader</td><td>Roadmap (opt-in)</td><td>✗</td><td>✗</td><td class="yes">✓ paid tiers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">Chrome’s new “Send to your device” is excellent for <b>one</b> tab — it now preserves your scroll spot and half-filled forms. Use it for that. PagesGathr is for the other job: the 108 tabs you never sent one-by-one, gathered automatically, sorted with reasons, and kept in a timeline after they close. Competitors are good at their jobs; PagesGathr is the only one whose starting point is the pile you already made on your phone.</p>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="wrap section">
+    <p class="eyebrow">WEEKLY RHYTHM</p>
+    <h2>Fifteen minutes converts a week of phone tabs into decisions</h2>
+    <div class="grid3">
+      <article class="card"><h3>The Sunday shortlist</h3><p>Jobs and fellowship pages saved all week become one Career bucket. Star five, open them, apply. Done means done — the pipeline remembers.</p></article>
+      <article class="card"><h3>The researcher’s second pass</h3><p>Papers, docs and references found on the commute land classified on the laptop, with a timeline for everything you closed too early.</p></article>
+      <article class="card"><h3>The founder / student pile</h3><p>Accelerators, exam prep, courses and funding pages stop competing with shopping tabs — priority buckets keep P1 work on top.</p></article>
+    </div>
+  </section>
+
+  <!-- PHONE INBOX PWA -->
+  <section id="inbox" class="wrap section">
+    <p class="eyebrow">PHONE CAPTURE, ANY BROWSER</p>
+    <h2>The PagesGathr phone inbox</h2>
+    <p class="section-lede">Install this page as an app (browser menu → “Install app” / “Add to Home Screen”), share links to it from any browser, and it buckets them on-device — same engine, right here. When you’re at your laptop, export a packet below and import it in the extension dashboard. <span class="fineprint">(Automatic send from any phone browser is planned with encrypted sync; Chrome-on-phone tabs already sync automatically today.)</span></p>
+    <div class="brik">
+      <div class="brik-card dark">
+        <p class="brik-greet" id="brikGreet">Good morning.</p>
+        <div class="brik-big"><span id="qvCount">0</span><span class="brik-biglabel">tabs gathered</span></div>
+        <div id="qvBar" class="segbar"></div>
+        <p class="brik-sub" id="qvSub">Share a link here and it lands in your queue — sorted, dated, ready.</p>
+      </div>
+      <div class="brik-stats">
+        <div class="brik-card dark"><span class="brik-num" id="statDuePhone">0</span><span class="brik-lab">Due soon</span></div>
+        <div class="brik-card dark"><span class="brik-num" id="statP1Phone">0</span><span class="brik-lab">Priority</span></div>
+      </div>
+      <div class="brik-card light">
+        <h3>Calendar priorities</h3>
+        <ul id="calList" class="brik-list"></ul>
+        <p id="calEmpty" class="brik-empty">Nothing dated yet. Titles like “Apply by Friday” or “31 Dec 2026” become priorities automatically.</p>
+      </div>
+      <div class="brik-card light">
+        <h3>Devices</h3>
+        <div class="brik-device"><span class="brik-dot"></span><div><b id="phoneNameLabel">This phone</b><span class="brik-devsub">capture · reminders · calendar</span></div></div>
+        <label class="brik-rename">Name this phone <input id="phoneName" type="text" placeholder="This phone" autocomplete="off"></label>
+        <div class="brik-devicebtn"><button id="pwaExport" class="btn primary small" type="button">Send packet to laptop ↓</button></div>
+      </div>
+    </div>
+    <div class="demo-card">
+      <form id="pwaForm">
+        <label>Link
+          <input id="pwaUrl" type="url" inputmode="url" placeholder="https://…" required>
+        </label>
+        <label>Title (optional)
+          <input id="pwaTitle" type="text" placeholder="What is this page?">
+        </label>
+        <button class="btn primary" type="submit">Add &amp; bucket</button>
+      </form>
+      <p id="pwaCount" class="fineprint">No captured links yet on this device.</p>
+      <ul id="pwaList" class="pwa-list"></ul>
+      <div class="remind-settings">
+        <button id="notifBtn" class="btn small" type="button">Enable notifications</button>
+        <label>Morning brief <input id="briefTime" type="time" value="08:00"></label>
+        <label><input id="optDue" type="checkbox" checked> Due-soon alerts</label>
+        <label><input id="optBrief" type="checkbox" checked> Morning brief</label>
+        <label><input id="optStale" type="checkbox" checked> Lost &amp; found (stale)</label>
+        <button id="installBtn" class="btn small" type="button" hidden>Install app</button>
+        <span class="fineprint">Reminders are computed on this phone from dates in your own tab titles — deterministic rules, no AI, no server, no subscription. Detected dates get Calendar + .ics actions on each row.</span>
+      </div>
+      <div class="cta-row">
+        <button id="pwaClear" class="btn ghost-btn" type="button">Clear inbox</button>
+      </div>
+      <p class="fineprint">Stored only in this browser on this phone (localStorage). Export → extension dashboard <b>Import ↑</b> merges it, deduped.</p>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="wrap section">
+    <p class="eyebrow">PRIVACY MANIFESTO</p>
+    <h2>Your tabs are not our product</h2>
+    <div class="grid2">
+      <ul class="checklist card">
+        <li><b>No account.</b> Nothing to sign up for, nothing to breach.</li>
+        <li><b>No page fetching, no model calls.</b> Classification uses title + URL only.</li>
+        <li><b>No trackers on this site.</b> This page makes zero third-party requests.</li>
+        <li><b>Your corrections stay yours.</b> Rules live in your browser storage.</li>
+      </ul>
+      <div class="card">
+        <h3>When services shut down, libraries shouldn't vanish</h3>
+        <p>Pocket closed in 2025 and took its users’ archives with it. PagesGathr keeps your repository in your browser and exports it in open formats — JSON, HTML bookmarks, Markdown. Leave any time, take everything with you.</p>
+        <p><a href="privacy.html">Full privacy policy →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP + PRICING -->
+  <section class="wrap section" id="roadmap">
+    <p class="eyebrow">ROADMAP &amp; PRICING</p>
+    <h2>Free local forever. Paid for sync that respects you.</h2>
+    <div class="grid2">
+      <article class="card">
+        <h3>Free — from day one</h3>
+        <ul>
+          <li>Extension triage, Why? reasons, personal rules</li>
+          <li>90-pull timeline, Rescue, Undo</li>
+          <li>JSON / HTML / Markdown export, JSON + bookmarks import</li>
+          <li>Phone PWA inbox with share capture</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Pro — planned, ~$29–39/year</h3>
+        <ul>
+          <li>End-to-end encrypted sync (incl. automatic send from any phone browser)</li>
+          <li>Deadline surfacing &amp; reminders</li>
+          <li>Taxonomy packs (Founder, Job Hunt, Student, Researcher)</li>
+          <li>Local MCP read-access (“ask about my tabs”)</li>
+          <li>Native phone app: calendar reading, home-screen widget, exact silent alarms — same on-device rules, no account or AI</li>
+        </ul>
+        <p class="fineprint">Firefox support is blocked on a public synced-tabs API upstream — listed honestly as roadmap, not vaporware.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap section">
+    <p class="eyebrow">FAQ</p>
+    <h2>Straight answers</h2>
+    <details><summary>What do I need for automatic phone → laptop sync?</summary><p>Chrome on both devices, signed into the same Google account, with <b>History and tabs</b> sync on. PagesGathr reads what Chrome Sync already shares — it runs no server of its own. Any-browser phone capture works today via the <a href="#inbox">PWA inbox + export packet</a>.</p></details>
+    <details><summary>Where does my data live?</summary><p>In your browser’s extension storage on your laptop, and in this site’s local storage on your phone if you use the PWA inbox. Exports are yours to keep. See the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>Chrome can now send a tab with my scroll position and form text — do I still need PagesGathr?</summary><p>For a single tab you consciously hand off, Chrome’s built-in send (now preserving scroll and partially filled forms) is exactly right — PagesGathr doesn’t try to replace it. PagesGathr solves the pile: <b>every</b> open phone tab arrives automatically every five minutes without you sending tabs one at a time, gets sorted into explained buckets you can correct with personal rules, and stays in your snapshot timeline after the phone tab closes. Chrome hands off a tab; PagesGathr gathers a week.</p></details>
+    <details><summary>Can it nudge me like a proactive assistant — without AI or a subscription?</summary><p>Yes, within honest limits. The phone inbox runs deterministic rules on your own captured tabs: deadlines detected from titles (“Apply by Friday”, “2026-12-31”), a morning brief at the time you pick, due-soon alerts, and a weekly lost-&amp;-found for stale tabs. In the installed PWA these checks run on-device (while open, and via Android periodic sync when the OS allows) and show silent notifications — no cloud agent, no connected Google account, no plan to pay for. What a native app adds later is exact alarms, reading your device calendar, and a home-screen widget. Unlike Claude Duet, PagesGathr never acts on your accounts; it only reminds you about pages you saved.</p></details>
+    <details><summary>Does it read page content or send anything to an AI?</summary><p>No. Bucketing uses title, URL/host/path and (for search-result pages) the search query — never page bodies, never tracking/redirect parameters. That’s why it’s instant, free to run, and explainable.</p></details>
+    <details><summary>What if it buckets something wrong?</summary><p>Tap <b>Move →</b> to correct that tab, and <b>Why?</b> shows the rule that fired. “Always this host → …” turns your correction into a personal rule for future tabs from that site.</p></details>
+    <details><summary>Will my starred/done tabs survive re-bucketing?</summary><p>Yes — stars, Done status, your corrections and timestamps are preserved when classification improves. Historical snapshots keep their original buckets.</p></details>
+    <details><summary>Can I get my data out / switch away?</summary><p>Any time: JSON repository (with rules), HTML bookmarks file, or Markdown by bucket — from the dashboard Export menu. No lock-in is a feature, not a bug.</p></details>
+  </section>
+
+  <section class="wrap final-cta">
+    <h2>Close the phone tabs. Keep everything. Enjoy your morning.</h2>
+    <div class="cta-row center">
+      <a class="btn primary" href="install.html">Install PagesGathr</a>
+      <a class="btn" href="#demo">Re-try the demo</a>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="site-foot wrap">
+  <span class="brand"><span class="logo"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span><span>PagesGathr</span></span>
+  <nav aria-label="Footer">
+    <a href="install.html">Install</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="#demo">Demo</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+  <span class="fineprint">© <span id="year">2026</span> PagesGathr · Local-first by design</span>
+</footer>
+
+<script src="categorizer.js"></script>
+<script src="idb-store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

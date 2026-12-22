@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving to PagesGathr…</title>
+<meta name="theme-color" content="#030710">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap prose">
+  <p class="eyebrow">PAGESGATHR PHONE INBOX</p>
+  <h1 id="shareTitle">Saving your link…</h1>
+  <p id="shareText">Bucketing it on-device, then taking you to your phone inbox.</p>
+  <p><a class="btn primary" href="./index.html#inbox">Open phone inbox →</a></p>
+  <p class="fineprint">Stored only on this phone until you export a packet to your laptop. If you landed here without a shared link, reopen the share sheet or add links manually on the inbox page.</p>
+</main>
+<script src="categorizer.js"></script>
+<script src="idb-store.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const fromText = params.get('text') || '';
+  const urlMatch = fromText.match(/https?:\/\/[^\s<>"']+/);
+  const url = params.get('url') || (urlMatch ? urlMatch[0] : '');
+  const title = params.get('title') || fromText.replace(url, '').trim() || url;
+  const LEGACY_KEY = 'pagesgathr.pwa.items.v1';
+
+  function legacyLoad() {
+    try { const raw = JSON.parse(localStorage.getItem(LEGACY_KEY) || '[]'); return Array.isArray(raw) ? raw : []; }
+    catch { return []; }
+  }
+
+  let saved = false;
+  try {
+    const parsed = new URL(url);
+    if (['http:', 'https:'].includes(parsed.protocol)) {
+      let items = [];
+      try { items = await pgLoadItems(); }
+      catch { items = legacyLoad(); }
+      const norm = typeof normalizeUrl === 'function' ? normalizeUrl(url) : url;
+      if (!items.some(i => (typeof normalizeUrl === 'function' ? normalizeUrl(i.url) : i.url) === norm)) {
+        const c = typeof classifyWithOverrides === 'function'
+          ? classifyWithOverrides(url, title, {})
+          : { bucket: 'Read', priority: 'P2' };
+        const dueAt = typeof parseDueDate === 'function' ? parseDueDate(title + ' ' + url, Date.now()) : null;
+        const item = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          url, title: title || url, bucket: c.bucket, priority: c.priority,
+          device: 'Phone PWA', status: 'inbox', starred: false,
+          addedAt: Date.now(), lastSeen: Date.now(),
+          ...(dueAt ? { dueAt } : {})
+        };
+        try { await pgPutItem(item); }
+        catch { const legacy = legacyLoad(); legacy.unshift(item); try { localStorage.setItem(LEGACY_KEY, JSON.stringify(legacy)); } catch {} }
+      }
+      saved = true;
+    }
+  } catch {}
+
+  const heading = document.getElementById('shareTitle');
+  const text = document.getElementById('shareText');
+  if (saved) {
+    if (heading) heading.textContent = 'Saved to your phone inbox.';
+    if (text) text.textContent = 'Taking you there now — export a packet when you reach your laptop.';
+    setTimeout(() => { location.replace('./index.html#inbox'); }, 900);
+  } else {
+    if (heading) heading.textContent = 'No link found to save.';
+    if (text) text.textContent = 'Share a page link into PagesGathr, or add links manually in the phone inbox.';
+  }
+})();
+</script>
+</body>
+</html>

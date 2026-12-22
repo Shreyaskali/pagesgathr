@@ -1,0 +1,13 @@
+{
+  "appId": "com.pagesgathr.phone",
+  "appName": "PagesGathr",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#030710"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — PagesGathr</title>
+<meta name="description" content="PagesGathr privacy policy: local-first extension and phone inbox. No account, no trackers, no page fetching by the classifier.">
+<meta name="theme-color" content="#030710">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="./index.html"><span class="logo"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span><span>PagesGathr</span></a>
+  <nav aria-label="Sections">
+    <a href="./index.html#demo">Live demo</a>
+    <a href="./index.html#features">Features</a>
+    <a href="./install.html">Install</a>
+  </nav>
+</header>
+<main class="wrap prose">
+  <p class="eyebrow">PRIVACY POLICY</p>
+  <h1>Private by architecture, not by promise</h1>
+  <p>Last updated: 2026-12-14. This policy covers the PagesGathr browser extension and this website (including the phone PWA inbox). It is written in plain language because the design makes most of it mechanical.</p>
+
+  <h2>What PagesGathr stores, and where</h2>
+  <ul>
+    <li><b>Laptop extension:</b> synced tab titles/URLs you pull, buckets, your corrections and host rules, snapshots, and tombstones are stored in your browser’s extension storage (<code>chrome.storage.local</code>) on that device. There is no PagesGathr account and no PagesGathr server holding a copy.</li>
+    <li><b>Phone PWA inbox:</b> links you share or add are stored in this site’s <code>localStorage</code> on that phone only, until you export a packet file yourself.</li>
+    <li><b>Exports are files you create.</b> JSON/HTML/Markdown downloads go where your browser downloads go. Keep them as private as your bookmarks.</li>
+  </ul>
+
+  <h2>Transport: Chrome Sync, not us</h2>
+  <p>Automatic phone→laptop pulls use Chrome’s own sync (<code>chrome.sessions</code> foreign-device tabs) under your Google account when you enable “History and tabs” sync. That transport is governed by Google’s privacy policy, not ours; we never receive direct access to your Google account.</p>
+
+  <h2>Classification never fetches pages</h2>
+  <p>Buckets are computed from page title, URL/host/path, and — only on Google/Bing/DuckDuckGo search-result pages — the search query. Page bodies are not fetched or sent to any model. Tracking parameters, redirect targets and fragments are deliberately ignored as evidence. Site icons in the extension use Chrome’s local favicon store, not a third-party favicon service.</p>
+
+  <h2>Website</h2>
+  <ul>
+    <li>This static site makes <b>zero third-party requests</b>: no analytics, ads, tag managers, fonts, or social embeds.</li>
+    <li>The live demo and phone inbox run entirely in your browser. Demo inputs are not transmitted, logged, or stored.</li>
+    <li>A service worker caches this site’s own files for offline use; it caches only same-origin GET responses.</li>
+  </ul>
+
+  <h2>Your controls</h2>
+  <ul>
+    <li><b>Delete</b> any tab in the dashboard (tombstoned for 7 days so phone sync doesn’t resurrect it; undo is immediate).</li>
+    <li><b>Remove rules</b> in the Rules panel; corrections are per-host and exact.</li>
+    <li><b>Clear the phone inbox</b> from the inbox page on that phone.</li>
+    <li><b>Export everything</b> at any time (JSON includes items, snapshots, and rules).</li>
+    <li><b>Uninstalling the extension</b> removes its browser storage. Export first if you want to keep your repository — browser storage is the point, and also the caveat.</li>
+  </ul>
+
+  <h2>Children, ads, sale of data</h2>
+  <p>PagesGathr has no ads, sells no data, and shares no data with brokers or advertisers. There is no data to sell: we hold none on a server.</p>
+
+  <h2>Changes</h2>
+  <p>If the architecture changes (for example, optional end-to-end encrypted sync), this policy will be updated here before the feature ships, and sync will remain opt-in.</p>
+
+  <p><a href="./index.html">← Back to PagesGathr</a></p>
+</main>
+<footer class="site-foot wrap">
+  <span class="brand"><span class="logo"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none"><path d="M47.6 21.1A19 19 0 1 0 47.6 42.9" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M32 32H51" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span><span>PagesGathr</span></span>
+  <span class="fineprint">Local-first by design</span>
+</footer>
+</body>
+</html>
