@@ -1,7 +1,7 @@
 /* PagesGathr service worker: cache the static shell so the phone inbox works offline,
    and run deterministic reminder checks on periodic sync (no server, no push service). */
 importScripts('idb-store.js');
-const CACHE = 'pagesgathr-v4';
+const CACHE = 'pagesgathr-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -45,17 +45,15 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Network-first: a new deploy must show immediately; cache is the offline fallback.
   event.respondWith(
-    caches.match(request).then(cached => {
-      const network = fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {});
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
+    fetch(request).then(response => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {});
+      }
+      return response;
+    }).catch(() => caches.match(request))
   );
 });
 

@@ -1,6 +1,6 @@
 /* PagesGathr phone app service worker — offline shell + on-device reminder checks. */
 importScripts('idb-store.js');
-const CACHE = 'pagesgathr-phone-v2';
+const CACHE = 'pagesgathr-phone-v3';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './categorizer.js',
   './idb-store.js', './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png'
@@ -20,13 +20,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).catch(() => caches.match('./index.html')));
     return;
   }
-  e.respondWith(caches.match(req).then(cached => {
-    const network = fetch(req).then(res => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
-      return res;
-    }).catch(() => cached);
-    return cached || network;
-  }));
+  // Network-first so a redeploy is visible at once; cache is the offline fallback.
+  e.respondWith(fetch(req).then(res => {
+    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
+    return res;
+  }).catch(() => caches.match(req)));
 });
 self.addEventListener('periodicsync', event => {
   if (event.tag !== 'pagesgathr-reminders') return;
